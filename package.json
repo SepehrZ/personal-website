@@ -1,12 +1,35 @@
 {
   "name": "personal-website",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "My personal website, built with plain HTML, CSS and JavaScript",
+  "type": "module",
+  "description": "My personal website, built with Next.js, React and TypeScript",
   "scripts": {
-    "build": "sh build.sh",
-    "start": "node scripts/serve.js",
-    "test": "node src/hotel-front-desk/tests/db.test.js && node src/hotel-front-desk/tests/calendar.test.js"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "test:browser": "node tests/browser/hotel.mjs"
   },
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sql.js": "^1.17.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/sql.js": "^1.16.1",
+    "eslint": "^10.17.0",
+    "eslint-config-next": "^16.5.3",
+    "playwright-core": "^1.66.1",
+    "typescript": "^5.9.3"
+  }
 }

@@ -1,10 +1,11 @@
-# Render Blueprint: publishes this folder as a free static site and adds security headers.
+# Render Blueprint: publishes the site as a free static site and adds security headers.
+# Render only hosts files, so next.config.ts makes a static export (folder "out") when it builds there.
 services:
   - type: web
     name: sepehr-site
     runtime: static
-    buildCommand: sh build.sh
-    staticPublishPath: public
+    buildCommand: npm ci && npm run build
+    staticPublishPath: out
     routes:
       - type: rewrite
         source: /christmas
@@ -150,17 +151,24 @@ services:
         destination: /vault/index.html
       - type: rewrite
         source: /vault/records
-        destination: /vault/records/001.html
+        destination: /vault/records/001.html/index.html
       - type: rewrite
         source: /vault/records/
-        destination: /vault/records/001.html
+        destination: /vault/records/001.html/index.html
+      - type: rewrite
+        source: /vault/records/:file
+        destination: /vault/records/:file/index.html
+      # address of an old HTML file
+      - type: redirect
+        source: /gone.html
+        destination: /gone/
     headers:
       - path: /*
         name: Cache-Control
         value: no-cache
       - path: /*
         name: Content-Security-Policy
-        value: "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+        value: "default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
       - path: /*
         name: Strict-Transport-Security
         value: max-age=63072000
