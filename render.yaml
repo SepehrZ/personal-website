@@ -1,0 +1,286 @@
+# Render Blueprint: publishes this folder as a free static site and adds security headers.
+services:
+  - type: web
+    name: sepehr-site
+    runtime: static
+    buildCommand: sh build.sh
+    staticPublishPath: public
+    routes:
+      - type: rewrite
+        source: /christmas
+        destination: /index.html
+      - type: rewrite
+        source: /christmas/
+        destination: /index.html
+      - type: rewrite
+        source: /christmas/styles.css
+        destination: /styles.css
+      - type: rewrite
+        source: /christmas/app.js
+        destination: /app.js
+      - type: rewrite
+        source: /christmas/flag.js
+        destination: /flag.js
+      - type: rewrite
+        source: /newyear
+        destination: /index.html
+      - type: rewrite
+        source: /newyear/
+        destination: /index.html
+      - type: rewrite
+        source: /newyear/styles.css
+        destination: /styles.css
+      - type: rewrite
+        source: /newyear/app.js
+        destination: /app.js
+      - type: rewrite
+        source: /newyear/flag.js
+        destination: /flag.js
+      - type: rewrite
+        source: /newyear/newyear.js
+        destination: /newyear.js
+      - type: rewrite
+        source: /christmas/newyear.js
+        destination: /newyear.js
+      # bait: addresses that attackers and bots try first lead to fake files in /vault
+      - type: rewrite
+        source: /.env
+        destination: /vault/env.txt
+      - type: rewrite
+        source: /.env.local
+        destination: /vault/env.txt
+      - type: rewrite
+        source: /.env.production
+        destination: /vault/env.txt
+      - type: rewrite
+        source: /.git/config
+        destination: /vault/config.txt
+      - type: rewrite
+        source: /config.json
+        destination: /vault/api.txt
+      - type: rewrite
+        source: /backup.sql
+        destination: /vault/db.txt
+      - type: rewrite
+        source: /db.sql
+        destination: /vault/db.txt
+      - type: rewrite
+        source: /dump.sql
+        destination: /vault/db.txt
+      - type: rewrite
+        source: /admin
+        destination: /vault/index.html
+      - type: rewrite
+        source: /admin/
+        destination: /vault/index.html
+      - type: rewrite
+        source: /administrator
+        destination: /vault/index.html
+      - type: rewrite
+        source: /login
+        destination: /vault/index.html
+      - type: rewrite
+        source: /wp-admin
+        destination: /vault/index.html
+      - type: rewrite
+        source: /wp-admin/
+        destination: /vault/index.html
+      - type: rewrite
+        source: /wp-login.php
+        destination: /vault/index.html
+      - type: rewrite
+        source: /phpmyadmin
+        destination: /vault/index.html
+      - type: rewrite
+        source: /phpmyadmin/
+        destination: /vault/index.html
+      - type: rewrite
+        source: /api
+        destination: /vault/index.html
+      - type: rewrite
+        source: /api/
+        destination: /vault/index.html
+      - type: rewrite
+        source: /dashboard
+        destination: /vault/index.html
+      - type: rewrite
+        source: /console
+        destination: /vault/index.html
+      - type: rewrite
+        source: /login/
+        destination: /vault/index.html
+      - type: rewrite
+        source: /console/
+        destination: /vault/index.html
+      - type: rewrite
+        source: /dashboard/
+        destination: /vault/index.html
+      - type: rewrite
+        source: /administrator/
+        destination: /vault/index.html
+      - type: rewrite
+        source: /.env.backup
+        destination: /vault/env.txt
+      - type: rewrite
+        source: /.env.old
+        destination: /vault/env.txt
+      - type: rewrite
+        source: /secrets
+        destination: /vault/index.html
+      - type: rewrite
+        source: /secrets/
+        destination: /vault/index.html
+      - type: rewrite
+        source: /secrets.json
+        destination: /vault/api.txt
+      - type: rewrite
+        source: /openapi.json
+        destination: /vault/api.txt
+      - type: rewrite
+        source: /swagger.json
+        destination: /vault/api.txt
+      - type: rewrite
+        source: /api/openapi.json
+        destination: /vault/api.txt
+      - type: rewrite
+        source: /.aws/credentials
+        destination: /vault/config.txt
+      - type: rewrite
+        source: /database.sql
+        destination: /vault/db.txt
+      - type: rewrite
+        source: /backup
+        destination: /vault/index.html
+      - type: rewrite
+        source: /backup/
+        destination: /vault/index.html
+      - type: rewrite
+        source: /private
+        destination: /vault/index.html
+      - type: rewrite
+        source: /private/
+        destination: /vault/index.html
+      - type: rewrite
+        source: /internal
+        destination: /vault/index.html
+      - type: rewrite
+        source: /internal/
+        destination: /vault/index.html
+      - type: rewrite
+        source: /portal
+        destination: /vault/index.html
+      - type: rewrite
+        source: /portal/
+        destination: /vault/index.html
+      - type: rewrite
+        source: /vault/records
+        destination: /vault/records/001.html
+      - type: rewrite
+        source: /vault/records/
+        destination: /vault/records/001.html
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: no-cache
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+      - path: /*
+        name: Strict-Transport-Security
+        value: max-age=63072000
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: no-referrer
+      - path: /*
+        name: Permissions-Policy
+        value: accelerometer=(), autoplay=(), camera=(), clipboard-read=(), display-capture=(), geolocation=(), gyroscope=(), hid=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), serial=(), usb=(), xr-spatial-tracking=()
+      - path: /*
+        name: Cross-Origin-Opener-Policy
+        value: same-origin
+      - path: /*
+        name: X-Robots-Tag
+        value: noindex, nofollow, noarchive
+      - path: /*
+        name: Cross-Origin-Resource-Policy
+        value: same-origin
+      - path: /*
+        name: X-Permitted-Cross-Domain-Policies
+        value: none
+      - path: /*
+        name: Cross-Origin-Embedder-Policy
+        value: require-corp
+      - path: /.env
+        name: Set-Cookie
+        value: va=1; Path=/; Max-Age=604800; SameSite=Lax; Secure
+      - path: /.env.local
+        name: Set-Cookie
+        value: va=1; Path=/; Max-Age=604800; SameSite=Lax; Secure
+      - path: /.env.production
+        name: Set-Cookie
+        value: va=1; Path=/; Max-Age=604800; SameSite=Lax; Secure
+      - path: /.git/config
+        name: Set-Cookie
+        value: vb=1; Path=/; Max-Age=604800; SameSite=Lax; Secure
+      - path: /config.json
+        name: Set-Cookie
+        value: va=1; Path=/; Max-Age=604800; SameSite=Lax; Secure
+      - path: /backup.sql
+        name: Set-Cookie
+        value: vc=1; Path=/; Max-Age=604800; SameSite=Lax; Secure
+      - path: /db.sql
+        name: Set-Cookie
+        value: vc=1; Path=/; Max-Age=604800; SameSite=Lax; Secure
+      - path: /dump.sql
+        name: Set-Cookie
+        value: vc=1; Path=/; Max-Age=604800; SameSite=Lax; Secure
+      - path: /.env.backup
+        name: Set-Cookie
+        value: va=1; Path=/; Max-Age=604800; SameSite=Lax; Secure
+      - path: /.env.old
+        name: Set-Cookie
+        value: va=1; Path=/; Max-Age=604800; SameSite=Lax; Secure
+      - path: /secrets.json
+        name: Set-Cookie
+        value: va=1; Path=/; Max-Age=604800; SameSite=Lax; Secure
+      - path: /openapi.json
+        name: Set-Cookie
+        value: va=1; Path=/; Max-Age=604800; SameSite=Lax; Secure
+      - path: /swagger.json
+        name: Set-Cookie
+        value: va=1; Path=/; Max-Age=604800; SameSite=Lax; Secure
+      - path: /api/openapi.json
+        name: Set-Cookie
+        value: va=1; Path=/; Max-Age=604800; SameSite=Lax; Secure
+      - path: /.aws/credentials
+        name: Set-Cookie
+        value: vb=1; Path=/; Max-Age=604800; SameSite=Lax; Secure
+      - path: /database.sql
+        name: Set-Cookie
+        value: vc=1; Path=/; Max-Age=604800; SameSite=Lax; Secure
+      - path: /vault/records
+        name: Set-Cookie
+        value: vd=1; Path=/; Max-Age=604800; SameSite=Lax; Secure
+      - path: /vault/records/
+        name: Set-Cookie
+        value: vd=1; Path=/; Max-Age=604800; SameSite=Lax; Secure
+      - path: /vault/env.txt
+        name: Set-Cookie
+        value: va=1; Path=/; Max-Age=604800; SameSite=Lax; Secure
+      - path: /vault/api.txt
+        name: Set-Cookie
+        value: va=1; Path=/; Max-Age=604800; SameSite=Lax; Secure
+      - path: /vault/config.txt
+        name: Set-Cookie
+        value: vb=1; Path=/; Max-Age=604800; SameSite=Lax; Secure
+      - path: /vault/db.txt
+        name: Set-Cookie
+        value: vc=1; Path=/; Max-Age=604800; SameSite=Lax; Secure
+      - path: /vault/records/*
+        name: Set-Cookie
+        value: vd=1; Path=/; Max-Age=604800; SameSite=Lax; Secure

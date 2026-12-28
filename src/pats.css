@@ -1,0 +1,24 @@
+/* ================= St. Patrick's Day layer (seasonal, easy to remove) ================= */
+.pwrap{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.pcan{position:absolute;right:0;bottom:0;image-rendering:pixelated}
+html:not(.pats) .pwrap,html:not(.pats) .lep,html:not(.pats) .pot{display:none}
+/* the leprechaun is drawn on the canvas; this is the clickable area on top of him */
+.lep,.pot{position:absolute;z-index:3;padding:0;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lep:focus-visible,.pot:focus-visible{outline:1px solid var(--mint);outline-offset:3px}
+.lepb{left:0;top:0;transform:none;border-color:#f7d154;color:#f7d154}
+.lepb::after{left:var(--tail,40%);bottom:-5px;border-color:#f7d154;border-width:0 1px 1px 0;transform:rotate(45deg)}
+.lepb.side::after{left:auto;right:-5px;bottom:auto;top:50%;margin-top:-4px;border-width:1px 1px 0 0}
+/* the hat on the S, and who lives under it */
+html.pats .hat{display:block!important;background:none;aspect-ratio:22/20;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html.pats .brand .hat{display:none!important}
+.frog{position:absolute;left:0;bottom:0;width:100%;height:160%;image-rendering:pixelated}
+html.pats .hat::after{content:"";position:absolute;inset:-6px -8px 0}
+.frogb{right:100%;bottom:30%;margin-right:7px}
+.frogb::after{right:-5px;top:50%;margin-top:-4px;border-width:1px 1px 0 0;transform:rotate(45deg)}
+@media(max-height:440px){.pwrap,.lep,.pot{display:none}}
+@media(max-width:720px) and (min-height:441px){html.pats .hero{padding-bottom:142px}}
+
+/* long lines go onto two rows; a bubble can also sit to the right of the head */
+.lepb{white-space:normal;width:max-content;max-width:172px;line-height:1.4;text-align:center}
+.lepb.rside::after{left:-5px;right:auto;bottom:auto;top:50%;margin-top:-4px;border-width:0 0 1px 1px}
+@media(min-width:2400px) and (min-height:1100px){.lepb{max-width:250px}}

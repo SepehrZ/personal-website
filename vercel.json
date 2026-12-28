@@ -1,0 +1,1566 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "sh build.sh",
+  "installCommand": "echo nothing to install",
+  "trailingSlash": true,
+  "rewrites": [
+    {
+      "source": "/christmas",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/christmas/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/christmas/styles.css",
+      "destination": "/styles.css"
+    },
+    {
+      "source": "/christmas/app.js",
+      "destination": "/app.js"
+    },
+    {
+      "source": "/christmas/flag.js",
+      "destination": "/flag.js"
+    },
+    {
+      "source": "/newyear",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/newyear/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/newyear/styles.css",
+      "destination": "/styles.css"
+    },
+    {
+      "source": "/newyear/app.js",
+      "destination": "/app.js"
+    },
+    {
+      "source": "/newyear/flag.js",
+      "destination": "/flag.js"
+    },
+    {
+      "source": "/newyear/newyear.js",
+      "destination": "/newyear.js"
+    },
+    {
+      "source": "/christmas/newyear.js",
+      "destination": "/newyear.js"
+    },
+    {
+      "source": "/.env",
+      "destination": "/vault/env.txt"
+    },
+    {
+      "source": "/.env.local",
+      "destination": "/vault/env.txt"
+    },
+    {
+      "source": "/.env.production",
+      "destination": "/vault/env.txt"
+    },
+    {
+      "source": "/.git/config",
+      "destination": "/vault/config.txt"
+    },
+    {
+      "source": "/config.json",
+      "destination": "/vault/api.txt"
+    },
+    {
+      "source": "/backup.sql",
+      "destination": "/vault/db.txt"
+    },
+    {
+      "source": "/db.sql",
+      "destination": "/vault/db.txt"
+    },
+    {
+      "source": "/dump.sql",
+      "destination": "/vault/db.txt"
+    },
+    {
+      "source": "/admin",
+      "destination": "/vault/index.html"
+    },
+    {
+      "source": "/admin/",
+      "destination": "/vault/index.html"
+    },
+    {
+      "source": "/administrator",
+      "destination": "/vault/index.html"
+    },
+    {
+      "source": "/login",
+      "destination": "/vault/index.html"
+    },
+    {
+      "source": "/wp-admin",
+      "destination": "/vault/index.html"
+    },
+    {
+      "source": "/wp-admin/",
+      "destination": "/vault/index.html"
+    },
+    {
+      "source": "/wp-login.php",
+      "destination": "/vault/index.html"
+    },
+    {
+      "source": "/phpmyadmin",
+      "destination": "/vault/index.html"
+    },
+    {
+      "source": "/phpmyadmin/",
+      "destination": "/vault/index.html"
+    },
+    {
+      "source": "/api",
+      "destination": "/vault/index.html"
+    },
+    {
+      "source": "/api/",
+      "destination": "/vault/index.html"
+    },
+    {
+      "source": "/dashboard",
+      "destination": "/vault/index.html"
+    },
+    {
+      "source": "/console",
+      "destination": "/vault/index.html"
+    },
+    {
+      "source": "/login/",
+      "destination": "/vault/index.html"
+    },
+    {
+      "source": "/console/",
+      "destination": "/vault/index.html"
+    },
+    {
+      "source": "/dashboard/",
+      "destination": "/vault/index.html"
+    },
+    {
+      "source": "/administrator/",
+      "destination": "/vault/index.html"
+    },
+    {
+      "source": "/.env.backup",
+      "destination": "/vault/env.txt"
+    },
+    {
+      "source": "/.env.old",
+      "destination": "/vault/env.txt"
+    },
+    {
+      "source": "/secrets",
+      "destination": "/vault/index.html"
+    },
+    {
+      "source": "/secrets/",
+      "destination": "/vault/index.html"
+    },
+    {
+      "source": "/secrets.json",
+      "destination": "/vault/api.txt"
+    },
+    {
+      "source": "/openapi.json",
+      "destination": "/vault/api.txt"
+    },
+    {
+      "source": "/swagger.json",
+      "destination": "/vault/api.txt"
+    },
+    {
+      "source": "/api/openapi.json",
+      "destination": "/vault/api.txt"
+    },
+    {
+      "source": "/.aws/credentials",
+      "destination": "/vault/config.txt"
+    },
+    {
+      "source": "/database.sql",
+      "destination": "/vault/db.txt"
+    },
+    {
+      "source": "/backup",
+      "destination": "/vault/index.html"
+    },
+    {
+      "source": "/backup/",
+      "destination": "/vault/index.html"
+    },
+    {
+      "source": "/private",
+      "destination": "/vault/index.html"
+    },
+    {
+      "source": "/private/",
+      "destination": "/vault/index.html"
+    },
+    {
+      "source": "/internal",
+      "destination": "/vault/index.html"
+    },
+    {
+      "source": "/internal/",
+      "destination": "/vault/index.html"
+    },
+    {
+      "source": "/portal",
+      "destination": "/vault/index.html"
+    },
+    {
+      "source": "/portal/",
+      "destination": "/vault/index.html"
+    },
+    {
+      "source": "/vault/records",
+      "destination": "/vault/records/001.html"
+    },
+    {
+      "source": "/vault/records/",
+      "destination": "/vault/records/001.html"
+    },
+    {
+      "source": "/.git/config/",
+      "destination": "/vault/config.txt"
+    },
+    {
+      "source": "/.aws/credentials/",
+      "destination": "/vault/config.txt"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "accelerometer=(), autoplay=(), camera=(), clipboard-read=(), display-capture=(), geolocation=(), gyroscope=(), hid=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), serial=(), usb=(), xr-spatial-tracking=()"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        },
+        {
+          "key": "Cross-Origin-Resource-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "X-Permitted-Cross-Domain-Policies",
+          "value": "none"
+        },
+        {
+          "key": "Cross-Origin-Embedder-Policy",
+          "value": "require-corp"
+        }
+      ]
+    },
+    {
+      "source": "/(fonts|img)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/(monitor/archivo.woff2|hotel-front-desk/sql-asm.js)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/.env",
+      "headers": [
+        {
+          "key": "Set-Cookie",
+          "value": "va=1; Path=/; Max-Age=604800; SameSite=Lax; Secure"
+        }
+      ]
+    },
+    {
+      "source": "/.env.local",
+      "headers": [
+        {
+          "key": "Set-Cookie",
+          "value": "va=1; Path=/; Max-Age=604800; SameSite=Lax; Secure"
+        }
+      ]
+    },
+    {
+      "source": "/.env.production",
+      "headers": [
+        {
+          "key": "Set-Cookie",
+          "value": "va=1; Path=/; Max-Age=604800; SameSite=Lax; Secure"
+        }
+      ]
+    },
+    {
+      "source": "/.git/config",
+      "headers": [
+        {
+          "key": "Set-Cookie",
+          "value": "vb=1; Path=/; Max-Age=604800; SameSite=Lax; Secure"
+        }
+      ]
+    },
+    {
+      "source": "/config.json",
+      "headers": [
+        {
+          "key": "Set-Cookie",
+          "value": "va=1; Path=/; Max-Age=604800; SameSite=Lax; Secure"
+        }
+      ]
+    },
+    {
+      "source": "/backup.sql",
+      "headers": [
+        {
+          "key": "Set-Cookie",
+          "value": "vc=1; Path=/; Max-Age=604800; SameSite=Lax; Secure"
+        }
+      ]
+    },
+    {
+      "source": "/db.sql",
+      "headers": [
+        {
+          "key": "Set-Cookie",
+          "value": "vc=1; Path=/; Max-Age=604800; SameSite=Lax; Secure"
+        }
+      ]
+    },
+    {
+      "source": "/dump.sql",
+      "headers": [
+        {
+          "key": "Set-Cookie",
+          "value": "vc=1; Path=/; Max-Age=604800; SameSite=Lax; Secure"
+        }
+      ]
+    },
+    {
+      "source": "/.env.backup",
+      "headers": [
+        {
+          "key": "Set-Cookie",
+          "value": "va=1; Path=/; Max-Age=604800; SameSite=Lax; Secure"
+        }
+      ]
+    },
+    {
+      "source": "/.env.old",
+      "headers": [
+        {
+          "key": "Set-Cookie",
+          "value": "va=1; Path=/; Max-Age=604800; SameSite=Lax; Secure"
+        }
+      ]
+    },
+    {
+      "source": "/secrets.json",
+      "headers": [
+        {
+          "key": "Set-Cookie",
+          "value": "va=1; Path=/; Max-Age=604800; SameSite=Lax; Secure"
+        }
+      ]
+    },
+    {
+      "source": "/openapi.json",
+      "headers": [
+        {
+          "key": "Set-Cookie",
+          "value": "va=1; Path=/; Max-Age=604800; SameSite=Lax; Secure"
+        }
+      ]
+    },
+    {
+      "source": "/swagger.json",
+      "headers": [
+        {
+          "key": "Set-Cookie",
+          "value": "va=1; Path=/; Max-Age=604800; SameSite=Lax; Secure"
+        }
+      ]
+    },
+    {
+      "source": "/api/openapi.json",
+      "headers": [
+        {
+          "key": "Set-Cookie",
+          "value": "va=1; Path=/; Max-Age=604800; SameSite=Lax; Secure"
+        }
+      ]
+    },
+    {
+      "source": "/.aws/credentials",
+      "headers": [
+        {
+          "key": "Set-Cookie",
+          "value": "vb=1; Path=/; Max-Age=604800; SameSite=Lax; Secure"
+        }
+      ]
+    },
+    {
+      "source": "/database.sql",
+      "headers": [
+        {
+          "key": "Set-Cookie",
+          "value": "vc=1; Path=/; Max-Age=604800; SameSite=Lax; Secure"
+        }
+      ]
+    },
+    {
+      "source": "/vault/records",
+      "headers": [
+        {
+          "key": "Set-Cookie",
+          "value": "vd=1; Path=/; Max-Age=604800; SameSite=Lax; Secure"
+        }
+      ]
+    },
+    {
+      "source": "/vault/records/",
+      "headers": [
+        {
+          "key": "Set-Cookie",
+          "value": "vd=1; Path=/; Max-Age=604800; SameSite=Lax; Secure"
+        }
+      ]
+    },
+    {
+      "source": "/vault/env.txt",
+      "headers": [
+        {
+          "key": "Set-Cookie",
+          "value": "va=1; Path=/; Max-Age=604800; SameSite=Lax; Secure"
+        }
+      ]
+    },
+    {
+      "source": "/vault/api.txt",
+      "headers": [
+        {
+          "key": "Set-Cookie",
+          "value": "va=1; Path=/; Max-Age=604800; SameSite=Lax; Secure"
+        }
+      ]
+    },
+    {
+      "source": "/vault/config.txt",
+      "headers": [
+        {
+          "key": "Set-Cookie",
+          "value": "vb=1; Path=/; Max-Age=604800; SameSite=Lax; Secure"
+        }
+      ]
+    },
+    {
+      "source": "/vault/db.txt",
+      "headers": [
+        {
+          "key": "Set-Cookie",
+          "value": "vc=1; Path=/; Max-Age=604800; SameSite=Lax; Secure"
+        }
+      ]
+    },
+    {
+      "source": "/vault/records/(.*)",
+      "headers": [
+        {
+          "key": "Set-Cookie",
+          "value": "vd=1; Path=/; Max-Age=604800; SameSite=Lax; Secure"
+        }
+      ]
+    },
+    {
+      "source": "/.git/config/",
+      "headers": [
+        {
+          "key": "Set-Cookie",
+          "value": "vb=1; Path=/; Max-Age=604800; SameSite=Lax; Secure"
+        }
+      ]
+    },
+    {
+      "source": "/.aws/credentials/",
+      "headers": [
+        {
+          "key": "Set-Cookie",
+          "value": "vb=1; Path=/; Max-Age=604800; SameSite=Lax; Secure"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "va",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vb",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "va",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vc",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "va",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vd",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "vb",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vc",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "vb",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vd",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "vc",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vd",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/index.html",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "va",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vb",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/index.html",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "va",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vc",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/index.html",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "va",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vd",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/index.html",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "vb",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vc",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/index.html",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "vb",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vd",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/index.html",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "vc",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vd",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/christmas",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "va",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vb",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/christmas",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "va",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vc",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/christmas",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "va",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vd",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/christmas",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "vb",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vc",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/christmas",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "vb",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vd",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/christmas",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "vc",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vd",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/christmas/",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "va",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vb",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/christmas/",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "va",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vc",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/christmas/",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "va",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vd",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/christmas/",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "vb",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vc",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/christmas/",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "vb",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vd",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/christmas/",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "vc",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vd",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/app.js",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "va",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vb",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/app.js",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "va",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vc",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/app.js",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "va",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vd",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/app.js",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "vb",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vc",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/app.js",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "vb",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vd",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/app.js",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "vc",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vd",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/img/preview.png",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "va",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vb",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/img/preview.png",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "va",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vc",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/img/preview.png",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "va",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vd",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/img/preview.png",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "vb",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vc",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/img/preview.png",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "vb",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vd",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/img/preview.png",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "vc",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vd",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/hotel-front-desk",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "va",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vb",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/hotel-front-desk",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "va",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vc",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/hotel-front-desk",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "va",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vd",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/hotel-front-desk",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "vb",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vc",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/hotel-front-desk",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "vb",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vd",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/hotel-front-desk",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "vc",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vd",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/hotel-front-desk/",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "va",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vb",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/hotel-front-desk/",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "va",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vc",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/hotel-front-desk/",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "va",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vd",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/hotel-front-desk/",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "vb",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vc",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/hotel-front-desk/",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "vb",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vd",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/hotel-front-desk/",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "vc",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vd",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/hotel-front-desk/index.html",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "va",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vb",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/hotel-front-desk/index.html",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "va",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vc",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/hotel-front-desk/index.html",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "va",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vd",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/hotel-front-desk/index.html",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "vb",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vc",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/hotel-front-desk/index.html",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "vb",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vd",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/hotel-front-desk/index.html",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "vc",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vd",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/hotel-front-desk/app.js",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "va",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vb",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/hotel-front-desk/app.js",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "va",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vc",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/hotel-front-desk/app.js",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "va",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vd",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/hotel-front-desk/app.js",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "vb",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vc",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/hotel-front-desk/app.js",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "vb",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vd",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    },
+    {
+      "source": "/hotel-front-desk/app.js",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "vc",
+          "value": "1"
+        },
+        {
+          "type": "cookie",
+          "key": "vd",
+          "value": "1"
+        }
+      ],
+      "destination": "/gone.html",
+      "permanent": false
+    }
+  ],
+  "outputDirectory": "public"
+}

@@ -1,0 +1,7 @@
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0b0c;color:#d6d8d9;font:300 16px/1.6 Inter,system-ui,sans-serif}
+main{padding:24px;max-width:34rem}
+h1{margin:0;font:400 clamp(2rem,8vw,3.4rem)/1.1 Workbench,monospace;text-transform:uppercase;color:#fff}
+.go{display:inline-flex;align-items:center;min-height:44px;margin:12px 0;padding:0 18px;border-radius:8px;background:#d5f8bf;color:#0b0b0c;font:500 14px 'JetBrains Mono',monospace;text-decoration:none}
+.go:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+button.go{border:0;cursor:pointer}button.go:disabled{opacity:.6}

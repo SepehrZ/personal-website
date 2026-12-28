@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Date &amp; Time Converter - Sepehr</title>
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/sitebar.css">
+<link rel="stylesheet" href="/date-converter/style.css">
+<script src="/date-converter/app.js" defer></script>
+<script src="/title.js" defer></script>
+</head>
+<body>
+<div class="sitebar" role="navigation" aria-label="Website"><a class="home" href="/#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back to website</a><span class="where"><i>Sepehr.$H / Projects / </i>Date converter</span></div>
+<h1 class="pix" data-type>Date &amp; Time Converter</h1>
+
+<main>
+  <div class="tabs" role="tablist" aria-label="Tools">
+    <button type="button" role="tab" id="tab-cal" data-tab="cal" aria-controls="cal" aria-selected="true">Calendars</button>
+    <button type="button" role="tab" id="tab-tz" data-tab="tz" aria-controls="tz" aria-selected="false">Time zones</button>
+    <button type="button" role="tab" id="tab-gap" data-tab="gap" aria-controls="gap" aria-selected="false">Time between</button>
+  </div>
+
+  <!-- CALENDARS: app.js puts the date field in #calDate -->
+  <section id="cal" class="tab" role="tabpanel" aria-labelledby="tab-cal">
+    <div class="row">
+      <div class="ctl calpick">
+        <label class="sr" for="calSel">Calendar</label>
+        <select autocomplete="off" id="calSel"></select>
+      </div>
+      <div class="ctl" id="calDate"></div>
+    </div>
+    <p id="calHint" class="muted small" hidden>You cannot type in this calendar. Pick a day with the calendar button instead.</p>
+    <div id="calOut" class="out"></div>
+  </section>
+
+  <!-- TIME ZONES -->
+  <section id="tz" class="tab" role="tabpanel" aria-labelledby="tab-tz" hidden>
+    <div class="row">
+      <div class="radios" role="radiogroup" aria-label="Which time">
+        <label><input autocomplete="off" type="radio" name="when" value="now" checked>Now</label>
+        <label><input autocomplete="off" type="radio" name="when" value="custom">Another time</label>
+      </div>
+      <div id="tzCustom" class="row" hidden>
+        <div class="ctl" id="tzDate"></div>
+        <div class="ctl time">
+          <label class="sr" for="tzTime">Time</label>
+          <input autocomplete="off" id="tzTime" type="time">
+        </div>
+        <div class="ctl city" id="tzSrc"></div>
+      </div>
+    </div>
+    <p id="tzNote" class="note" role="status"></p>
+    <div id="tzList" class="out zones"></div>
+    <div id="tzAdd"></div>
+  </section>
+
+  <!-- TIME BETWEEN -->
+  <section id="gap" class="tab" role="tabpanel" aria-labelledby="tab-gap" hidden>
+    <div class="line">
+      <h2 class="mhead">From</h2>
+      <div class="row">
+        <div class="radios" role="radiogroup" aria-label="From">
+          <label><input autocomplete="off" type="radio" name="from" value="now" checked>Now</label>
+          <label><input autocomplete="off" type="radio" name="from" value="custom">Another time</label>
+        </div>
+        <div id="f1Custom" class="row" hidden>
+          <div class="ctl" id="f1Date"></div>
+          <div class="ctl time">
+            <label class="sr" for="f1Time">Time</label>
+            <input autocomplete="off" id="f1Time" type="time">
+          </div>
+          <div class="ctl city" id="f1Zone"></div>
+          <p id="f1Note" class="note" role="status"></p>
+        </div>
+      </div>
+    </div>
+    <div class="line">
+      <h2 class="mhead">To</h2>
+      <div class="row">
+        <div class="ctl" id="t1Date"></div>
+        <div class="ctl time">
+          <label class="sr" for="t1Time">Time</label>
+          <input autocomplete="off" id="t1Time" type="time">
+        </div>
+        <div class="ctl city" id="t1Zone"></div>
+        <p id="t1Note" class="note" role="status"></p>
+      </div>
+    </div>
+    <div id="gapOut" class="out"></div>
+  </section>
+
+  <!-- short messages for screen readers -->
+  <p id="say" class="sr" role="status"></p>
+</main>
+
+<footer class="foot">
+  <p>&copy; <span id="yr">2026</span> Sepehr</p>
+</footer>
+</body>
+</html>
