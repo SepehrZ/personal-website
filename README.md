@@ -2,7 +2,7 @@
 
 My personal website, built with Next.js, React and TypeScript.
 
-Live site: https://sepehr-site.onrender.com/
+Live site: https://sepehr.tech/
 
 ## Projects on the site
 
@@ -23,7 +23,6 @@ personal-website/
   tests/           automatic tests
   docs/            notes about how things work
   next.config.ts   security headers, redirects and rewrites
-  render.yaml      settings for Render
   vercel.json      tells Vercel that this is a Next.js project
 ```
 

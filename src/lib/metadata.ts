@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 
 export const siteMetadata: Metadata = {
-  metadataBase: new URL(host ? `https://${host}` : 'https://sepehr-site.onrender.com'),
+  metadataBase: new URL(host ? `https://${host}` : 'https://sepehr.tech'),
   robots: { index: false, follow: false, noarchive: true },
   referrer: 'no-referrer',
   icons: { icon: { url: '/img/icon.svg', type: 'image/svg+xml' } },

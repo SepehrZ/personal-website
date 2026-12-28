@@ -3,8 +3,7 @@
 The site is a Next.js app (App Router). The README explains the folders and the commands.
 
 Addresses and headers:
-- The rules for Vercel are in next.config.ts. Render only hosts files, so it gets a static export and has its own rules in render.yaml.
-- If you change an address rule or a header, change it in both files.
+- The rules for Vercel are in next.config.ts.
 - "trailingSlash" sends /admin to /admin/ before any other rule. So a rule for a page needs the slash at the end.
 
 Christmas layer (Santa hat, tree, flying sleigh, click messages):
@@ -40,6 +39,6 @@ Security:
 - The bait addresses (/.env, /admin/ and others) are deliberate. Link to them only with a plain <a rel="nofollow">. The Link component opens pages in advance, and that sets the bait cookies for real visitors.
 - Fonts are in src/fonts, so no other company is contacted when a page opens. Their licenses are in public/licenses.
 - Never put passwords or keys in this repository. Everything a web page uses can be read by its visitors.
-- The link preview needs a full address (src/lib/metadata.ts). On Vercel it uses the main domain of the project, and in other places https://sepehr-site.onrender.com/.
+- The link preview needs a full address (src/lib/metadata.ts). On Vercel it uses the main domain of the project, and in other places https://sepehr.tech/.
 - Vercel Web Analytics and Speed Insights are not installed. Test them with the security headers before you add them.
 - The page for wrong addresses is src/app/global-not-found.tsx. Pictures for the icon and link preview are in public/img.
