@@ -15,8 +15,9 @@ Live site: https://sepehr-site.onrender.com/
 ```
 personal-website/
   src/          the website
-  scripts/      used by the build
+  scripts/      used by the build, and a small server for testing
   docs/         notes about how things work
+  package.json  commands: build, start and test
   build.sh      copies src into public, the folder that goes online
   render.yaml   settings for Render
   vercel.json   settings for Vercel
@@ -25,8 +26,13 @@ personal-website/
 ## Run it on your computer
 
 ```
-sh build.sh
-python3 -m http.server 8000 -d public
+npm run build
+npm start
 ```
 
 Then open http://localhost:8000
+
+You need [Node.js](https://nodejs.org) 18 or newer. There are no packages to install.
+On Windows, run the build in Git Bash or WSL.
+
+`npm test` runs the tests for the hotel database.

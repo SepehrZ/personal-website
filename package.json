@@ -1,0 +1,12 @@
+{
+  "name": "personal-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "My personal website, built with plain HTML, CSS and JavaScript",
+  "scripts": {
+    "build": "sh build.sh",
+    "start": "node scripts/serve.js",
+    "test": "node src/hotel-front-desk/tests/db.test.js && node src/hotel-front-desk/tests/calendar.test.js"
+  },
+  "engines": { "node": ">=18" }
+}

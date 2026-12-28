@@ -21,16 +21,15 @@ Built from my CSIS 2300 (Database I) group project at Douglas College. I designe
 | `app.js`, `index.html`, `styles.css` | The screens |
 | `sql-asm.js` | sql.js, SQLite compiled to JavaScript (MIT licence) |
 
-No server is needed. Each visitor gets a private copy of the sample data, saved only in their own browser.
+No server is needed. Each visitor gets a private copy of the sample data in their own browser. Refreshing the page starts it again.
 
 ## Run it
-It is a page of my website, at `/hotel-front-desk/`. To run it on your own computer, start `python3 -m http.server 8123` in the website folder, then open `http://localhost:8123/hotel-front-desk/`.
+It is a page of my website, at `/hotel-front-desk/`. To run it on your own computer, use `npm run build` and `npm start` in the main folder, then open `http://localhost:8000/hotel-front-desk/`.
 
 ## Tests
+In the main folder of the repo:
 ```
-cd hotel-front-desk
-node tests/db.test.js
-node tests/calendar.test.js
-python3 -m http.server 8123   # in the website folder; then, in a second terminal:
-python3 hotel-front-desk/tests/ui_test.py      # needs Playwright
+npm test                                       # database and calendar
+npm start                                      # then, in a second terminal:
+node src/hotel-front-desk/tests/ui.test.js     # needs Playwright
 ```
