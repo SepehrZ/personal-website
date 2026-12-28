@@ -1,8 +1,6 @@
 import type { NextConfig } from 'next';
 
 const dev = process.env.NODE_ENV === 'development';
-/* Render can only host plain files, so it gets a static export. Its own copy of the rules below is in render.yaml. */
-const onRender = !!process.env.RENDER;
 
 /* Next.js puts small inline scripts in every page, so 'unsafe-inline' is needed for scripts.
    'wasm-unsafe-eval' lets the hotel page start its SQLite database. */
@@ -89,7 +87,7 @@ const nextConfig: NextConfig = {
   /* every section has its own root layout, so the 404 page needs its own file: src/app/global-not-found.tsx */
   experimental: { globalNotFound: true, agentUpgrade: false },
   agentRules: false, /* "next dev" must not write an AGENTS.md file */
-  ...(onRender ? { output: 'export' } : hosting),
+  ...hosting,
 };
 
 export default nextConfig;
