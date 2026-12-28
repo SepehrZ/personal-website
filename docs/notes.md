@@ -2,8 +2,11 @@
 
 All website files are in `src`. The build script and host settings are in the main folder.
 
-Static site (HTML, CSS, JS). Deployed on Render from render.yaml.
-Files: index.html, styles.css, app.js, flag.js, sitebar.css, render.yaml, robots.txt, and the monitor, hotel-front-desk and date-converter folders.
+Static site (HTML, CSS, JS). Render uses render.yaml. Vercel uses vercel.json.
+Main files in src: index.html, styles.css, app.js, flag.js, sitebar.css, robots.txt, and the monitor, hotel-front-desk and date-converter folders.
+
+If you change an address rule or a header, change it in render.yaml and in vercel.json.
+In vercel.json, "trailingSlash" sends /admin to /admin/ before any other rule. So a rule for a page needs the slash at the end.
 
 Christmas layer (Santa hat, tree, flying sleigh, click messages):
 - Shows by itself from Dec 15 to Dec 31 (the visitor's own date).
@@ -32,9 +35,10 @@ Rules for project pages, so they all match:
 - On cards, a double arrow means a page of this website. A slanted arrow means another website, which opens in a new tab.
 
 Security:
-- build.sh copies only what visitors need into the folder "public", and Render serves only that folder.
-- Security headers are in render.yaml. Pages may load code, styles and fonts only from this site, and may not send data anywhere.
+- build.sh copies only what visitors need into the folder "public", and Render and Vercel serve only that folder.
+- Security headers are in render.yaml and vercel.json. Pages may load code, styles and fonts only from this site, and may not send data anywhere.
 - Fonts are in /fonts, so no other company is contacted when a page opens.
 - Never put passwords or keys in this folder. Everything a web page uses can be read by its visitors.
-- The link preview uses https://sepehr-site.onrender.com/ in index.html (og:url and og:image). Change it there if the website moves to a new address.
+- The link preview uses https://sepehr-site.onrender.com/ in index.html (og:url and og:image). On Vercel, build.sh replaces it with the main domain of the project.
+- Vercel Web Analytics and Speed Insights do not work with these headers, because pages may not send data anywhere.
 - 404.html is the page for wrong addresses. Pictures for the icon and link preview are in /img.

@@ -13,35 +13,11 @@ services:
         source: /christmas/
         destination: /index.html
       - type: rewrite
-        source: /christmas/styles.css
-        destination: /styles.css
-      - type: rewrite
-        source: /christmas/app.js
-        destination: /app.js
-      - type: rewrite
-        source: /christmas/flag.js
-        destination: /flag.js
-      - type: rewrite
         source: /newyear
         destination: /index.html
       - type: rewrite
         source: /newyear/
         destination: /index.html
-      - type: rewrite
-        source: /newyear/styles.css
-        destination: /styles.css
-      - type: rewrite
-        source: /newyear/app.js
-        destination: /app.js
-      - type: rewrite
-        source: /newyear/flag.js
-        destination: /flag.js
-      - type: rewrite
-        source: /newyear/newyear.js
-        destination: /newyear.js
-      - type: rewrite
-        source: /christmas/newyear.js
-        destination: /newyear.js
       # bait: addresses that attackers and bots try first lead to fake files in /vault
       - type: rewrite
         source: /.env

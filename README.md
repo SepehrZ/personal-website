@@ -36,3 +36,13 @@ You need [Node.js](https://nodejs.org) 18 or newer. There are no packages to ins
 On Windows, run the build in Git Bash or WSL.
 
 `npm test` runs the tests for the hotel database.
+
+## Put it on Vercel
+
+1. In Vercel, import this repository as a new project.
+2. Keep the settings that Vercel shows. They come from `vercel.json`.
+3. Deploy.
+4. To use your own domain, add it in the project under Settings > Domains. Then set the DNS records that Vercel shows you.
+5. After you add a domain, deploy again. The link preview then uses the new address.
+
+The site needs no environment variables that you set yourself.

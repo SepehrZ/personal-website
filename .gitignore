@@ -1,0 +1,11 @@
+# made by the build
+public/
+
+# Vercel link to a project, and packages for the browser tests
+.vercel/
+node_modules/
+
+# secrets and system files
+.env
+.env.*
+.DS_Store
