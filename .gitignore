@@ -1,0 +1,14 @@
+# packages and build output
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Vercel link to a project
+.vercel/
+
+# secrets and system files
+.env
+.env.*
+.DS_Store
