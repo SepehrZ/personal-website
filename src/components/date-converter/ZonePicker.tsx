@@ -116,7 +116,11 @@ function ZoneSearch({ id, label, selected, when, kind, setKind, button, close, o
           option(z, i),
         ])}
         {!zones.length && <p className="muted zpnone">No match. Try a big city nearby, the country, or something like UTC+3.</p>}
-        {showCities && <p className="muted zpnone">Type to find thousands more. City data: GeoNames</p>}
+        {showCities && (
+          <p className="muted zpnone">
+            Type to find thousands more. City data: <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>)
+          </p>
+        )}
       </div>
     </div>
   );
