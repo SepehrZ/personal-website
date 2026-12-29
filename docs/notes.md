@@ -39,7 +39,7 @@ Security:
 - Pages may load code, styles and fonts only from this site, and may send data only to this site.
 - Next.js puts small inline scripts in its pages, so the headers allow inline scripts. They do not allow inline styles.
 - The bait addresses (/.env, /admin/ and others) are deliberate. Link to them only with a plain <a rel="nofollow">. The Link component opens pages in advance, and that sets the bait cookies for real visitors.
-- Fonts are in src/fonts, so no other company is contacted when a page opens. Their licenses are in public/licenses.
+- Fonts are in src/fonts, so no other company is contacted when a page opens. Their licenses are in public/licenses. The license of sql.js (the hotel database) is there too.
 - Never put passwords or keys in this repository. Everything a web page uses can be read by its visitors.
 - The link preview needs a full address (src/lib/metadata.ts). On Vercel it uses the main domain of the project, and in other places https://sepehr.tech/.
 - Vercel Web Analytics and Speed Insights are not installed. Test them with the security headers before you add them.
