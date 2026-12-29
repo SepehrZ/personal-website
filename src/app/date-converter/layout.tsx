@@ -4,7 +4,12 @@ import { searchable } from '@/lib/metadata';
 import '@/styles/sitebar.css';
 import '@/styles/date-converter.css';
 
-export const metadata: Metadata = { ...searchable('/date-converter/'), title: 'Date & Time Converter - Sepehr' };
+export const metadata: Metadata = {
+  ...searchable('/date-converter/'),
+  title: 'Date & Time Converter - Sepehr',
+  description:
+    'Change a date between 13 calendars, compare the time in different cities, or count how long is left until a date. Free, and it runs in your browser.',
+};
 
 export default function DateConverterLayout({ children }: { children: React.ReactNode }) {
   return (
