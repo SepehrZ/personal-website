@@ -21,10 +21,12 @@ User-agent: Diffbot
 User-agent: omgili
 Disallow: /
 
-# Search engines may open the pages, because that is how they read the rule not to list them (noindex)
+# Search engines may list the pages in the sitemap. The other pages have a rule not to list them (noindex).
 User-agent: *
 Disallow: /vault/
 Disallow: /admin
 Disallow: /private
 Disallow: /internal
 Disallow: /backup.sql
+
+Sitemap: https://sepehr.tech/sitemap.xml

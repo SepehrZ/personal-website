@@ -5,6 +5,8 @@ The site is a Next.js app (App Router). The README explains the folders and the 
 Addresses and headers:
 - The rules for Vercel are in next.config.ts.
 - "trailingSlash" sends /admin to /admin/ before any other rule. So a rule for a page needs the slash at the end.
+- Google may list only the home page and the three project pages. To add a page, use searchable() from src/lib/metadata.ts, and add it to searchPages in next.config.ts and to public/sitemap.xml.
+- public/google2ed793d746dd652a.html proves to Google that the site is mine. Keep it.
 
 Christmas layer (Santa hat, tree, flying sleigh, click messages):
 - Shows by itself from Dec 15 to Dec 31 (the visitor's own date).

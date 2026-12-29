@@ -11,10 +11,6 @@ const profiles = [
     name: 'LinkedIn', href: 'https://www.linkedin.com/in/sepehr-sheikhani-b0a66a187/',
     icon: <svg {...stroke}><rect x="3" y="3" width="18" height="18" rx="3.5" /><path d="M8 10.5V16M8 7.8v.1M11.5 16v-5.5M11.5 13c0-1.7 1-2.7 2.5-2.7s2.2 1 2.2 2.6V16" /></svg>,
   },
-  {
-    name: 'Instagram', href: 'https://www.instagram.com/sepehr_sh18/',
-    icon: <svg {...stroke}><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.2" cy="6.8" r=".6" fill="currentColor" /></svg>,
-  },
 ];
 const mailSites = [
   { name: 'Gmail', to: 'https://mail.google.com/mail/?view=cm&fs=1&to=' },
