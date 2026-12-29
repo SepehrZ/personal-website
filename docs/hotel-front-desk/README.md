@@ -2,7 +2,7 @@
 
 A hotel front desk that runs entirely in the browser: reservations, guests, rooms, payments and reports, on a real SQL database.
 
-Built from my CSIS 2300 (Database I) group project at Douglas College. I designed the E-R diagram and the MySQL database. The original front end was a set of Microsoft Access forms built by a teammate; I later made this web version, with help from AI, and it follows those forms.
+Built from my CSIS 2300 (Database I) group project at Douglas College. I designed the E-R diagram and the MySQL database. The original front end was a set of Microsoft Access forms built by a teammate; I later made this web version, and it follows those forms.
 
 ![E-R diagram](../../public/hotel-front-desk/er-diagram.png)
 
