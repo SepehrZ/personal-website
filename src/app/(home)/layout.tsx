@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { siteFonts } from '@/fonts/site';
-import { siteMetadata } from '@/lib/metadata';
+import { searchable, siteMetadata } from '@/lib/metadata';
 import '@/styles/home.css';
 import '@/styles/lunar.css';
 import '@/styles/pats.css';
@@ -11,7 +11,7 @@ const description =
   'Student developer at Douglas College in New Westminster, BC. See my projects: a hotel booking database, a monitor tester and more. Looking for an internship or entry-level role.';
 
 export const metadata: Metadata = {
-  ...siteMetadata,
+  ...searchable('/'),
   title,
   description,
   icons: { ...siteMetadata.icons as object, apple: '/img/icon-180.png' },
