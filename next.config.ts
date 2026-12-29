@@ -45,6 +45,8 @@ const baitCookies = ['va', 'vb', 'vc', 'vd'];
 const cookiePairs = baitCookies.flatMap((a, i) => baitCookies.slice(i + 1).map(b => [a, b]));
 /* The only pages that search engines may list. Everything else keeps the noindex header above, also the bait. */
 const searchPages = ['/', '/monitor/', '/hotel-front-desk/', '/date-converter/'];
+/* Google shows the icon next to the search result, so the icon files must not have noindex either */
+const icons = ['/img/icon.svg', '/img/icon-180.png'];
 /* pages with personal details on them */
 const personal = ['/', '/christmas/', '/newyear/', '/hotel-front-desk/', '/img/preview.png'];
 
@@ -57,7 +59,7 @@ const hosting: NextConfig = {
   headers: async () => [
     { source: '/:path*', headers: headerList(securityHeaders) },
     /* a later rule replaces the same header from an earlier one */
-    ...searchPages.map(source => ({ source, headers: headerList({ 'X-Robots-Tag': 'all' }) })),
+    ...[...searchPages, ...icons].map(source => ({ source, headers: headerList({ 'X-Robots-Tag': 'all' }) })),
     { source: '/img/:path*', headers: headerList({ 'Cache-Control': 'public, max-age=604800' }) },
     ...bait.map(b => ({ source: anyOf([...b.paths, `vault/${b.file}`]), headers: setCookie(b.cookie) })),
     { source: '/vault/records/:path*', headers: setCookie('vd') },
