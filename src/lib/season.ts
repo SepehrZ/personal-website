@@ -15,6 +15,6 @@ declare global {
   }
 }
 
-export const looks = ['xmas', 'lunar', 'pats', 'nowruz', 'ny-go'] as const;
+export const looks = ['xmas', 'lunar', 'pats', 'nowruz', 'valentine', 'ny-go'] as const;
 export const hasLook = (...names: string[]) => names.some(name => document.documentElement.classList.contains(name));
 export const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;

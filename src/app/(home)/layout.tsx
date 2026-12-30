@@ -5,6 +5,7 @@ import '@/styles/home.css';
 import '@/styles/lunar.css';
 import '@/styles/pats.css';
 import '@/styles/nowruz.css';
+import '@/styles/valentine.css';
 
 const title = 'Sepehr Sheikhani - Student developer';
 const description =
