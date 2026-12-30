@@ -19,6 +19,10 @@ export const HolidayScenes = memo(function HolidayScenes() {
       <button type="button" className="cat" id="cat" aria-label="Persian cat at a haft-sin table. Press to hear him"><b className="bub catb" id="catSay" role="status" /></button>
       <button type="button" className="bowl" id="bowl" aria-label="Goldfish bowl. Press to see the fish jump" />
       <button type="button" className="haji" id="haji" hidden aria-label="Haji Firuz dancing and playing a frame drum. Press to hear him"><b className="bub hajib" id="hajiSay" role="status" /></button>
+      <div className="vwrap" aria-hidden="true"><canvas className="vcan" id="vcan" /></div>
+      <button type="button" className="nest" id="nest" aria-label="A heart made of pebbles. Press to hear about it" />
+      <button type="button" className="peng" id="pengA" aria-label="Penguin with a pink bow. Press to hear her"><b className="bub pengb" id="pengASay" role="status" /></button>
+      <button type="button" className="peng" id="pengB" aria-label="Penguin with a red scarf. Press to hear him"><b className="bub pengb" id="pengBSay" role="status" /></button>
       <i className="cross cl" /><i className="cross cr" />
       <button type="button" className="nycount" id="nycount" aria-pressed="false"><span className="nyck">New Year in</span><span id="nyc" className="nyseg" /></button>
       <div className="nyhappy" id="nyhappy"><p className="nyhrow"><span className="nyh">Happy New Year</span> <b className="nyy" id="nyy" /></p><p className="nyword" id="nyword" /></div>

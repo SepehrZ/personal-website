@@ -7,7 +7,7 @@ import { hasLook } from '@/lib/season';
 export function useHat<Host extends HTMLElement>() {
   const hat = useRef<HTMLElement>(null), host = useRef<Host>(null), marker = useRef<HTMLElement>(null);
   useEffect(() => {
-    if (!hat.current || !host.current || !marker.current || !hasLook('xmas', 'lunar', 'pats', 'nowruz')) return;
+    if (!hat.current || !host.current || !marker.current || !hasLook('xmas', 'lunar', 'pats', 'nowruz', 'valentine')) return;
     return placeHat(hat.current, host.current, marker.current);
   }, []);
   return { hat, host, marker };

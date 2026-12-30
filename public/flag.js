@@ -25,7 +25,7 @@ document.documentElement.classList.add('js');
      1 Christmas        2 New Year countdown (60 seconds)     3 New Year party
      4 Lunar countdown  5 Lunar party  6 lantern night        - only the goats
      7 St. Patrick's    8 Nowruz countdown  9 Nowruz party    = only the cat and the table
-     0 back to normal
+     V Valentine's Day  0 back to normal
    The look stays in this tab only, until 0 is pressed or the tab is closed. */
 (function(){
   var root=document.documentElement;
@@ -45,6 +45,7 @@ document.documentElement.classList.add('js');
       if(month===1&&day>=7&&day<=13)return 'lunar';                          /* just the goats, the week after */
       if(month===1&&day===20)return 'lunar lanterns';                        /* Lantern Festival: many lanterns */
     }
+    if(month===1&&day>=12&&day<=14)return 'valentine';                       /* Valentine's Day, every year (in 2027 the goats stay until Feb 13) */
     if(month===2&&day>=15&&day<=17)return 'pats';                             /* St. Patrick's Day, every year */
     var spring=month===2&&day>=18&&springOf(date.getFullYear());
     if(spring){
@@ -62,6 +63,7 @@ document.documentElement.classList.add('js');
   var TESTS={Digit1:'xmas',Digit2:'xmas ny-wait 60',Digit3:'ny-go',
              Digit4:'lunar ny-wait 60',Digit5:'lunar ny-go',Digit6:'lunar lanterns',Minus:'lunar',
              Digit7:'pats',
+             KeyV:'valentine',
              Digit8:'nowruz ny-wait 60',Digit9:'nowruz ny-go',Equal:'nowruz',
              Digit0:''};
   var test='';
@@ -81,6 +83,7 @@ document.documentElement.classList.add('js');
 
   /* newyear.js needs these two */
   window.season={look:look,preview:preview,demo:demo};
+  if(root.classList.contains('valentine'))window.__hatTune={dx:37,dy:-50.5,s:92,r:0};   /* where the chick stands on the S */
   if(root.classList.contains('pats'))window.__hatTune={dx:37,dy:-50.5,s:92,r:0};   /* where the green hat stands on the S */
   if(root.classList.contains('nowruz')){
     var y=new Date().getFullYear();
