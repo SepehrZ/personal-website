@@ -189,7 +189,7 @@ export function kit(o){
   function slope(){
     K.lowH=o.strip?o.strip[K.small?0:1]:K.small?9:12;var hl=hero.querySelector('.hl');
     if(o.flat===undefined){K.drop=function(){return 0};return}
-    var y=K.footY,all=Math.max(1,K.H-K.lowH-y),w=Math.max(44,all*1.8),a=Math.max(K.footX+(typeof o.flat==='function'?o.flat(K):o.flat),o.flatMin||-1e9),need=Math.min(all,K.under+2+(o.head||5)-y),k=0;
+    var y=K.footY,all=Math.max(1,K.H-K.lowH-y),w=Math.max(44,all*(o.steep||1.8)),a=Math.max(K.footX+(typeof o.flat==='function'?o.flat(K):o.flat),o.flatMin||-1e9),need=Math.min(all,K.under+2+(o.head||5)-y),k=0;
     if(need>0){while(k<1&&K.ease(k)*all<need)k+=.02;a=Math.max(a,K.ctaRight+2+k*w)}
     K.flatX=a;K.drop=function(x){var k=K.ease((a-x)/w);return x>=a?0:k*(all+(Math.sin(x*.043)+Math.sin(x*.019+2))*1.1)};
     if(o.drop)K.drop=o.drop(K);
