@@ -27,6 +27,7 @@ document.documentElement.classList.add('js');
      7 St. Patrick's    8 Nowruz countdown  9 Nowruz party    = only the cat and the table
      V Valentine's Day  E Easter           A April Fools      S Sizdah Bedar
      G Earth Day        M or O Mother's Day   F Father's Day     C Canada Day
+     T Thanksgiving     H Halloween        Y Yalda Night
      0 back to normal   (O is there because the NVIDIA overlay takes Ctrl + Alt + M)
    The look shows once. Reload the page (or press 0) to go back to the real date. */
 (function(){
@@ -42,6 +43,11 @@ document.documentElement.classList.add('js');
     var spring=springOf(year);if(!spring)return null;
     var iran=new Date(spring.getTime()+3.5*3600000);
     return new Date(year,2,iran.getUTCDate()+(iran.getUTCHours()>=12?1:0)+12);
+  }
+  /* Yalda, the longest night: the last day of autumn in the Persian calendar. It is Dec 20 or 21, always 263 days after Sizdah Bedar */
+  function yaldaOf(year){
+    var sizdah=sizdahOf(year);
+    return sizdah?new Date(year,sizdah.getMonth(),sizdah.getDate()+263):new Date(year,11,21);
   }
   /* Easter Sunday (the usual formula for the Gregorian calendar) */
   function easterOf(year){
@@ -79,6 +85,13 @@ document.documentElement.classList.add('js');
     if(month===4&&sunday>=8&&sunday<=14&&sunday-day<=2)return 'mothers kit'; /* Mother's Day: the second Sunday of May, and the two days before it */
     if(month===5&&sunday>=15&&sunday<=21&&sunday-day<=2)return 'fathers kit'; /* Father's Day: the third Sunday of June, and the two days before it */
     if(month===5&&day>=29||month===6&&day===1)return 'canada kit';            /* Canada Day, every year: Jun 29 to Jul 1. "kit" is the shared style of the newer scenes */
+    var monday=day+(8-date.getDay())%7;                                      /* the date of the next Monday (or today) */
+    if(month===9&&monday>=8&&monday<=14&&monday-day<=2)return 'thanksgiving kit'; /* Thanksgiving in Canada: the second Monday of October, and the two days before it */
+    if(month===9&&day>=29)return 'halloween kit';                            /* Halloween, every year: Oct 29 to 31 */
+    if(month===11){
+      var yalda=yaldaOf(date.getFullYear()).getDate(),early=date.getHours()<6;
+      if(day===yalda&&!early||day===yalda+1&&early)return 'yalda kit';         /* Yalda Night takes over from Christmas, from 6 in the morning until 6 the next morning */
+    }
     if(month===0&&day===1)return 'ny-go';
     if(month===11&&day>=29)return 'xmas ny-wait';
     if(month===11&&day>=15)return 'xmas';
@@ -90,6 +103,7 @@ document.documentElement.classList.add('js');
              Digit4:'lunar ny-wait 60',Digit5:'lunar ny-go',Digit6:'lunar lanterns',Minus:'lunar',
              Digit7:'pats',
              KeyV:'valentine',KeyE:'easter',KeyA:'fools kit',KeyS:'sizdah kit',KeyG:'earth kit',KeyM:'mothers kit',KeyO:'mothers kit',KeyF:'fathers kit',KeyC:'canada kit',
+             KeyT:'thanksgiving kit',KeyH:'halloween kit',KeyY:'yalda kit',
              Digit8:'nowruz ny-wait 60',Digit9:'nowruz ny-go',Equal:'nowruz',
              Digit0:''};
   var test='';
@@ -110,7 +124,7 @@ document.documentElement.classList.add('js');
   /* newyear.js needs these two */
   window.season={look:look,preview:preview,demo:demo};
   if(root.classList.contains('valentine'))window.__hatTune={dx:37,dy:-50.5,s:92,r:0};   /* where the chick stands on the S */
-  if(root.classList.contains('easter')||root.classList.contains('kit'))window.__hatTune={dx:37,dy:-50.5,s:92,r:0};   /* where the thing on the S stands (egg, duck, teapot, hat, pancakes) */
+  if(root.classList.contains('easter')||root.classList.contains('kit'))window.__hatTune={dx:37,dy:-50.5,s:92,r:0};   /* where the thing on the S stands (egg, duck, teapot, hat, pancakes, pie, bat, pomegranate) */
   if(root.classList.contains('pats'))window.__hatTune={dx:37,dy:-50.5,s:92,r:0};   /* where the green hat stands on the S */
   if(root.classList.contains('nowruz')){
     var y=new Date().getFullYear();

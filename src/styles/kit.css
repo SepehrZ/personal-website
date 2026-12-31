@@ -26,3 +26,10 @@ html.kit .hat::after{content:"";position:absolute;inset:-6px -8px 0}
 @media(min-width:2400px) and (min-height:1100px){.hsay{max-width:260px}}
 
 @media(max-width:719px){.hsay{max-width:146px}}
+/* Halloween: every white bar of the name is a bone. bones.woff2 is the Workbench font with the bars redrawn (same open license) */
+@font-face{font-family:'Bones';font-display:block;src:url('../fonts/bones.woff2') format('woff2')}
+html.halloween .hero .big{font-family:'Bones',var(--pix);color:#f6efdf}
+/* Yalda: the small plus on the right would sit on the window */
+html.yalda .cross.cr{display:none}
+/* Yalda: the lines of the poems are not in capital letters */
+.hsay.poem{text-transform:none;letter-spacing:.01em;font-style:italic}
