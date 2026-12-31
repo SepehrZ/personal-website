@@ -28,7 +28,7 @@ document.documentElement.classList.add('js');
      V Valentine's Day  E Easter           A April Fools      S Sizdah Bedar
      G Earth Day        M or O Mother's Day   F Father's Day     C Canada Day
      0 back to normal   (O is there because the NVIDIA overlay takes Ctrl + Alt + M)
-   The look stays in this tab only, until 0 is pressed or the tab is closed. */
+   The look shows once. Reload the page (or press 0) to go back to the real date. */
 (function(){
   var root=document.documentElement;
 
@@ -85,7 +85,7 @@ document.documentElement.classList.add('js');
     return '';
   }
 
-  /* test looks: key, classes. "60" means a 60 second countdown that starts again on every refresh */
+  /* test looks: key, classes. "60" means a 60 second countdown */
   var TESTS={Digit1:'xmas',Digit2:'xmas ny-wait 60',Digit3:'ny-go',
              Digit4:'lunar ny-wait 60',Digit5:'lunar ny-go',Digit6:'lunar lanterns',Minus:'lunar',
              Digit7:'pats',
@@ -93,7 +93,7 @@ document.documentElement.classList.add('js');
              Digit8:'nowruz ny-wait 60',Digit9:'nowruz ny-go',Equal:'nowruz',
              Digit0:''};
   var test='';
-  try{test=TESTS[sessionStorage.getItem('test-look')]||''}catch(e){}
+  try{test=TESTS[sessionStorage.getItem('test-look')]||'';sessionStorage.removeItem('test-look')}catch(e){}   /* shown once: the next reload is back to the real date */
   var demo=/ 60$/.test(test),preview=test.replace(' 60','');
   document.addEventListener('keydown',function(e){
     if(!e.ctrlKey||!e.altKey||e.shiftKey||e.metaKey||e.repeat||!TESTS.hasOwnProperty(e.code))return;
