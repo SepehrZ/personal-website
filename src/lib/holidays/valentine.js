@@ -4,6 +4,9 @@
 export function start(){
   var root=document.documentElement;
   if(!root.classList.contains('valentine'))return;
+  /* the thin box around a button is only for people who use the Tab key. Other keys and the mouse never show it */
+  document.addEventListener('keydown',function(e){if(e.key==='Tab')root.classList.add('tabs')},true);
+  document.addEventListener('pointerdown',function(){root.classList.remove('tabs')},true);
   var $=function(id){return document.getElementById(id)};
   var can=$('vcan'),ctx=can.getContext('2d'),she=$('pengA'),he=$('pengB'),nest=$('nest'),sheSay=$('pengASay'),heSay=$('pengBSay'),hero=can.closest('.hero');
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -13,15 +16,20 @@ export function start(){
   var S1='#eef4fb',S2='#cddbec',S3='#a5b9d3',S4='#6f88a9',S5='#3d5273';
   var STONES=[['#e8a0b4','#ffd3de','#b56a82'],['#b9a2dc','#e2d5f5','#8470ab'],['#d8dbe6','#ffffff','#979db3'],['#f0b48c','#ffdcc2','#bb7f5b']];
 
-  var S=3,W=1,H=1,footX=0,footY=0,homeA=0,homeB=0,hill=null,open=null,air=[];
+  var asleep=false,S=3,W=1,H=1,footX=0,footY=0,homeA=0,homeB=0,hill=null,open=null,air=[];
   function noise(n){var x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)}
-  function ground(x){var d=(x-footX)/84;return Math.round(footY+d*d*11+Math.pow(Math.abs(d),3)*7)}
+  /* the hill, and a low strip that runs over the whole page, so the left side is never empty */
+  function low(){return S<=2.5?9:12}
+  function ground(x){
+    var d=(x-footX)/84,a=footY+d*d*11+Math.pow(Math.abs(d),3)*7,b=H-low()+(Math.sin(x*.043)+Math.sin(x*.019+2))*1.1,k=Math.max(0,Math.min(1,.5+(b-a)/22));
+    return Math.round(b+(a-b)*k-11*k*(1-k));
+  }
 
   function drawHill(){
     hill=document.createElement('canvas');hill.width=W;hill.height=H;
     var g=hill.getContext('2d'),dither=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],edge=[],x,y;
     function dot(x,y,c){
-      var fade=(H-y)/(S<=2?13:20);
+      var fade=(H-y)/Math.max(4,Math.min(S<=2?13:20,(H-ground(x))*.42));
       if(x<0||x>=W||y>=H||(fade<1&&dither[(y%4)*4+x%4]/16>=fade))return;
       g.fillStyle=c;g.fillRect(x,y,1,1);
     }
@@ -43,8 +51,12 @@ export function start(){
     open.lineTo(W,0);open.closePath();
   }
 
+  /* one canvas dot must be a whole number of real screen pixels, or the pixels get uneven */
+  function sharp(list){var d=window.devicePixelRatio||1,out=[];list.forEach(function(z){z=Math.max(1,window.innerWidth<960?Math.floor(z*d+.01):Math.round(z*d))/d;if(out.indexOf(z)<0)out.push(z)});return out}
   function layout(){
     if(!root.classList.contains('valentine'))return;
+    asleep=getComputedStyle(can.parentNode).display==='none';if(asleep){check();return}
+    var W0=W,H0=H,X0=footX,Y0=footY;
     var w=hero.clientWidth,h=hero.clientHeight;
     /* the biggest size where nobody stands on the name, the text or the button */
     var cta=hero.querySelector('.cta'),goal=hero.querySelector('.goal'),big=hero.querySelector('.big'),nameW=parseFloat(getComputedStyle(big).fontSize)*4.75;
@@ -56,21 +68,24 @@ export function start(){
       return walls.every(function(b){return r<b[0]||l>b[2]||d<b[1]||t>b[3]});
     }
     /* on phones the speech bubble must fit under the button too; if that is impossible, only the penguins must fit */
-    var fits=(w<960?[62,0]:[0]).some(function(talk){return (w<720?(talk?[2.5,2,1.5]:[1.5,2]):w<960?[2.5,2,1.5]:[w>3200?8:w>2400?7:w>1700?5:4,3,2,1.5]).some(function(z){
+    var fits=(w<960?[62,0]:[0]).some(function(talk){return sharp(w<720?(talk?[2.5,2,1.5]:[1.5,2,1]):w<960?[2.5,2,1.5]:[w>3200?8:w>2400?7:w>1700?5:4,3.5,3,2.5,2,1.5]).some(function(z){
       var most=Math.min(60,Math.round(Math.ceil(h/z)*.24));
-      return (w<720?{2.5:[40,32],2:[40,32],1.5:[34,28]}[z]:[most,60,54,48,42,36,30].filter(function(q){return q<=most||q===30})).some(function(hi){return free(z,hi,talk)});
+      return (w<720?(z>=1.9?[40,32]:[34,28]):[most,60,54,48,42,36,30].filter(function(q){return q<=most||q===30})).some(function(hi){return free(z,hi,talk)});
     })});
     if(!fits)place(1.5,28);
     can.style.visibility=she.style.visibility=he.style.visibility=nest.style.visibility=fits?'':'hidden';
     can.width=W;can.height=H;can.style.width=W*S+'px';can.style.height=H*S+'px';
     drawHill();
-    air=[];var many=S<=2.5?9:16;
-    for(var i=0;i<many;i++)air.push({x:Math.random()*W,y:Math.random()*H,v:4+Math.random()*5,p:Math.random()*6,big:Math.random()<.4,d:.4});
+    var hl=hero.querySelector('.hl');if(hl)hl.style.bottom=(low()+8)*S+'px';          /* the two small lines stay above the ground */
+    /* after a change of size everything keeps its place in the scene */
+    var many=S<=2.5?9:16;air.length=Math.min(air.length,many);air.forEach(function(q){q.x*=W/W0;q.y*=H/H0});
+    bits.forEach(function(b){var dx=footX-X0,dy=footY-Y0;if(b.a){b.a=[b.a[0]+dx,b.a[1]+dy];b.b=[b.b[0]+dx,b.b[1]+dy]}else{b.x+=dx;b.y+=dy;if(b.to)b.to=[b.to[0]+dx,b.to[1]+dy]}});
+    for(var i=air.length;i<many;i++)air.push({x:Math.random()*W,y:Math.random()*H,v:4+Math.random()*5,p:Math.random()*6,big:Math.random()<.4,d:.4});
     var off=h-H*S;
     function area(el,x,y,ww,hh){el.style.left=x*S+'px';el.style.top=y*S+off+'px';el.style.width=ww*S+'px';el.style.height=hh*S+'px'}
     area(she,homeA-14,footY-45,28,47);area(he,homeB-14,footY-45,28,47);area(nest,footX-14,footY+4,28,22);
     if(phase==='love'||phase==='joy'||phase==='give')heX=homeB;
-    moon=null;draw(last);
+    moon=null;draw(last);check();
   }
 
   /* ---------- the penguins: simple shapes that bend, turned into clean pixels ---------- */
@@ -270,7 +285,7 @@ FILL.forEach(function(r){ctx.fillRect(footX+r[0],footY+13+r[1],r[2],1)});ctx.glo
       if(!dropped&&k>.55){dropped=true;bits.push({x:homeB-9,y:footY-14,to:spot(laid),k:0,l:9,kind:laid%4})}
       if(k>1.2){if(laid>=12)doneAt=t;love(footX,footY-40,laid>=12?12:7,16);go(laid>=12?'love':'joy')}
     }
-    else if(phase==='joy'&&k>2.6)go('leave');
+    else if(phase==='joy'&&k>2.6&&!heSay.classList.contains('on'))go('leave');          /* he finishes talking before he walks */
     else if(phase==='leave'){heX+=17*dt;if(heX>W+16)go('wait')}
     else if(phase==='love'&&t>nextHeart&&t-partyAt>LONG){nextHeart=t+1.1;love(footX,footY-42,2,10)}
   }
@@ -308,7 +323,7 @@ FILL.forEach(function(r){ctx.fillRect(footX+r[0],footY+13+r[1],r[2],1)});ctx.glo
     clock+=Math.min(.1,(now-prev)/1000);prev=now;draw(clock);
   }
   function check(){
-    var on=!reduce&&seen&&!document.hidden&&root.classList.contains('valentine');
+    var on=!reduce&&!asleep&&seen&&!document.hidden&&root.classList.contains('valentine');
     if(on===running)return;
     running=on;
     if(on){prev=performance.now();id=requestAnimationFrame(frame)}else cancelAnimationFrame(id);
@@ -354,22 +369,24 @@ FILL.forEach(function(r){ctx.fillRect(footX+r[0],footY+13+r[1],r[2],1)});ctx.glo
   function speak(her,words,quiet){
     clearTimeout(second);
     var bub=her?sheSay:heSay,other=her?heSay:sheSay;
-    other.classList.remove('on');bub.textContent=words;
+    other.classList.remove('on');peep.classList.remove('on');bub.textContent=words;
     var top=settle(bub,her?she:he,14,S<=2.5?0:6,9,[her||S>=2?-1:-31,4],[29,-8]);
     if(her){topA=top;if(!quiet)sheHop=clock}else{topB=top;if(!quiet)heHop=clock}
     bub.classList.add('on');clearTimeout(hide);hide=setTimeout(function(){bub.classList.remove('on')},2400);
     if(reduce)draw(clock);else if(!quiet)love(her?homeA:homeB,footY-40,5);
   }
   var home=function(){return reduce||phase==='give'||phase==='joy'||phase==='love'};
-  she.addEventListener('click',function(){speak(true,HERS[n1++%HERS.length])});
-  he.addEventListener('click',function(){if(home())speak(false,HIS[n2++%HIS.length]);else speak(true,GONE[n3++%GONE.length])});
+  /* during the show and the talk after it, a click only makes them hop */
+  function showing(){return !reduce&&clock-partyAt<8.5}
+  she.addEventListener('click',function(){if(showing()){sheHop=clock;return}speak(true,HERS[n1++%HERS.length])});
+  he.addEventListener('click',function(){if(showing()){heHop=clock;return}if(home())speak(false,HIS[n2++%HIS.length]);else speak(true,GONE[n3++%GONE.length])});
   nest.addEventListener('click',function(){
     if(laid<12){
       var one=ROCKS[n4++%ROCKS.length];
       if(one[0]||home())speak(one[0],one[1]);else speak(true,GONE[n3++%GONE.length]);
       return;
     }
-    if(!reduce&&clock-partyAt<8.5)return;                                        /* let the party finish first */
+    if(showing())return;                                        /* let the party finish first */
     var two=DONE[n5++%DONE.length];partyAt=clock;fired=0;
     clearTimeout(second);clearTimeout(hide);sheSay.classList.remove('on');heSay.classList.remove('on');
     /* first the show, then the talking, so no bubble covers the big heart */
@@ -381,11 +398,19 @@ FILL.forEach(function(r){ctx.fillRect(footX+r[0],footY+13+r[1],r[2],1)});ctx.glo
   if(hat)hat.addEventListener('click',function(e){
     e.stopPropagation();                                                          /* must not start the name typing again */
     if(clock-peepAt<.5&&!reduce)return;
-    peepAt=clock;peep.textContent='Peep!';peep.classList.add('on');
+    peepAt=clock;if(showing())return;
+    clearTimeout(second);clearTimeout(hide);sheSay.classList.remove('on');heSay.classList.remove('on');
+    peep.textContent='Peep!';peep.classList.add('on');
     clearTimeout(peepHide);peepHide=setTimeout(function(){peep.classList.remove('on')},1400);
-    clearTimeout(answer);answer=setTimeout(function(){speak(true,"That one is ours!")},500);
+    clearTimeout(answer);answer=setTimeout(function(){if(!showing())speak(true,"That one is ours!")},1550);
     if(reduce)draw(clock);
   });
+
+  /* the one on the S also works with the keyboard */
+  if(hat){
+    hat.removeAttribute('aria-hidden');hat.setAttribute('role','button');hat.setAttribute('tabindex','0');hat.setAttribute('aria-label','Penguin chick on the name. Press to hear it');
+    hat.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();hat.click()}});
+  }
 
   var rz=0;
   window.addEventListener('resize',function(){cancelAnimationFrame(rz);rz=requestAnimationFrame(layout)});

@@ -1,0 +1,24 @@
+/* ================= Easter layer (seasonal, easy to remove) ================= */
+.ewrap{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.ecan{position:absolute;right:0;bottom:0;image-rendering:pixelated}
+html:not(.easter) :is(.ewrap,.bunny,.basket,.hidegg){display:none}
+/* everything is drawn on the canvas; these are the clickable areas on top of it */
+.bunny,.basket,.hidegg{position:absolute;z-index:3;padding:0;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hidegg{z-index:4}
+.hidegg[hidden]{display:none}
+:is(.bunny,.basket,.hidegg):focus{outline:none}
+html.tabs :is(.bunny,.basket,.hidegg):focus-visible{outline:1px solid #ffd76a;outline-offset:3px}
+.bunnyb{left:0;top:0;transform:none;border-color:#ffd76a;color:#ffd76a;white-space:normal;width:max-content;max-width:172px;line-height:1.4;text-align:center}
+.bunnyb::after{left:var(--tail,40%);bottom:-5px;border-color:#ffd76a;border-width:0 1px 1px 0;transform:rotate(45deg)}
+.bunnyb.side::after{left:auto;right:-5px;bottom:auto;top:50%;margin-top:-4px;border-width:1px 1px 0 0}
+.bunnyb.rside::after{left:-5px;right:auto;bottom:auto;top:50%;margin-top:-4px;border-width:0 0 1px 1px}
+/* the egg on the S */
+html.easter .hat{display:block!important;background:none;aspect-ratio:22/20;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html.easter .brand .hat{display:none!important}
+html.easter .hat::after{content:"";position:absolute;inset:-6px -8px 0}
+.topegg{position:absolute;left:0;bottom:0;width:100%;height:160%;image-rendering:pixelated}
+.eggb{right:100%;bottom:30%;margin-right:7px;border-color:#ffd76a;color:#ffd76a}
+.eggb::after{right:-5px;top:50%;margin-top:-4px;border-color:#ffd76a;border-width:1px 1px 0 0;transform:rotate(45deg)}
+@media(max-height:440px){.ewrap,.bunny,.basket,.hidegg{display:none}}
+@media(max-width:720px) and (min-height:441px){html.easter .hero{padding-bottom:142px}}
+@media(min-width:2400px) and (min-height:1100px){.bunnyb{max-width:250px}}

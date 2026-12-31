@@ -25,7 +25,9 @@ document.documentElement.classList.add('js');
      1 Christmas        2 New Year countdown (60 seconds)     3 New Year party
      4 Lunar countdown  5 Lunar party  6 lantern night        - only the goats
      7 St. Patrick's    8 Nowruz countdown  9 Nowruz party    = only the cat and the table
-     V Valentine's Day  0 back to normal
+     V Valentine's Day  E Easter           A April Fools      S Sizdah Bedar
+     G Earth Day        M or O Mother's Day   F Father's Day     C Canada Day
+     0 back to normal   (O is there because the NVIDIA overlay takes Ctrl + Alt + M)
    The look stays in this tab only, until 0 is pressed or the tab is closed. */
 (function(){
   var root=document.documentElement;
@@ -34,6 +36,19 @@ document.documentElement.classList.add('js');
   var SPRING={2027:'20T20:24:32',2028:'20T02:16:57',2029:'20T08:01:51',2030:'20T13:51:46',2031:'20T19:40:51',
               2032:'20T01:21:32',2033:'20T07:22:27',2034:'20T13:17:09',2035:'20T19:02:23',2036:'20T01:02:38'};
   function springOf(year){return SPRING[year]?new Date(year+'-03-'+SPRING[year]+'Z'):null}
+
+  /* Sizdah Bedar, the 13th day of the Persian year. In Iran the year starts the next day if spring comes after noon there (UTC+3:30) */
+  function sizdahOf(year){
+    var spring=springOf(year);if(!spring)return null;
+    var iran=new Date(spring.getTime()+3.5*3600000);
+    return new Date(year,2,iran.getUTCDate()+(iran.getUTCHours()>=12?1:0)+12);
+  }
+  /* Easter Sunday (the usual formula for the Gregorian calendar) */
+  function easterOf(year){
+    var a=year%19,b=Math.floor(year/100),c=year%100,h=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,
+        l=(32+2*(b%4)+2*Math.floor(c/4)-h-c%4)%7,m=Math.floor((a+11*h+22*l)/451),n=h+l-7*m+114;
+    return new Date(year,Math.floor(n/31)-1,n%31+1);
+  }
 
   /* which classes belong to a date */
   function look(date){
@@ -53,6 +68,17 @@ document.documentElement.classList.add('js');
       if(date<new Date(date.getFullYear(),2,spring.getDate()+2))return 'nowruz ny-go';   /* the party, until the end of the next day */
       if(day<=26)return 'nowruz';                                            /* just the cat and the table */
     }
+    /* April Fools' Day stops at noon if Sizdah Bedar or Easter is on the same day (for example in 2028 and 2029) */
+    var today=new Date(date.getFullYear(),month,day),sizdah=sizdahOf(date.getFullYear()),easter=easterOf(date.getFullYear()),
+        isSizdah=!!sizdah&&today.getTime()===sizdah.getTime(),toEaster=Math.round((easter-today)/86400000),isEaster=toEaster>=0&&toEaster<=2;
+    if(month===3&&day===1&&(date.getHours()<12||!isSizdah&&!isEaster))return 'fools kit';
+    if(isSizdah)return 'sizdah kit';
+    if(isEaster)return 'easter';                                             /* Good Friday to Easter Sunday (in 2027 the Nowruz cat stays until Mar 26) */
+    if(month===3&&day>=20&&day<=22)return 'earth kit';                       /* Earth Day, every year: Apr 20 to 22 */
+    var sunday=day+(7-date.getDay())%7;                                      /* the date of the next Sunday (or today) */
+    if(month===4&&sunday>=8&&sunday<=14&&sunday-day<=2)return 'mothers kit'; /* Mother's Day: the second Sunday of May, and the two days before it */
+    if(month===5&&sunday>=15&&sunday<=21&&sunday-day<=2)return 'fathers kit'; /* Father's Day: the third Sunday of June, and the two days before it */
+    if(month===5&&day>=29||month===6&&day===1)return 'canada kit';            /* Canada Day, every year: Jun 29 to Jul 1. "kit" is the shared style of the newer scenes */
     if(month===0&&day===1)return 'ny-go';
     if(month===11&&day>=29)return 'xmas ny-wait';
     if(month===11&&day>=15)return 'xmas';
@@ -63,7 +89,7 @@ document.documentElement.classList.add('js');
   var TESTS={Digit1:'xmas',Digit2:'xmas ny-wait 60',Digit3:'ny-go',
              Digit4:'lunar ny-wait 60',Digit5:'lunar ny-go',Digit6:'lunar lanterns',Minus:'lunar',
              Digit7:'pats',
-             KeyV:'valentine',
+             KeyV:'valentine',KeyE:'easter',KeyA:'fools kit',KeyS:'sizdah kit',KeyG:'earth kit',KeyM:'mothers kit',KeyO:'mothers kit',KeyF:'fathers kit',KeyC:'canada kit',
              Digit8:'nowruz ny-wait 60',Digit9:'nowruz ny-go',Equal:'nowruz',
              Digit0:''};
   var test='';
@@ -84,6 +110,7 @@ document.documentElement.classList.add('js');
   /* newyear.js needs these two */
   window.season={look:look,preview:preview,demo:demo};
   if(root.classList.contains('valentine'))window.__hatTune={dx:37,dy:-50.5,s:92,r:0};   /* where the chick stands on the S */
+  if(root.classList.contains('easter')||root.classList.contains('kit'))window.__hatTune={dx:37,dy:-50.5,s:92,r:0};   /* where the thing on the S stands (egg, duck, teapot, hat, pancakes) */
   if(root.classList.contains('pats'))window.__hatTune={dx:37,dy:-50.5,s:92,r:0};   /* where the green hat stands on the S */
   if(root.classList.contains('nowruz')){
     var y=new Date().getFullYear();
