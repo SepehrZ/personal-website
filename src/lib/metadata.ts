@@ -8,7 +8,8 @@ export const siteMetadata: Metadata = {
   metadataBase: new URL(host ? `https://${host}` : 'https://sepehr.tech'),
   robots: { index: false, follow: false, noarchive: true },
   referrer: 'no-referrer',
-  icons: { icon: { url: '/img/icon.svg', type: 'image/svg+xml' } },
+  /* favicon.ico is the same icon in the old format, for search engines and older browsers. Keep both addresses: Google wants an icon that does not move */
+  icons: { icon: [{ url: '/favicon.ico', sizes: '48x48' }, { url: '/img/icon.svg', type: 'image/svg+xml' }] },
 };
 
 /* For the pages that Google may list. They also need a line in searchPages (next.config.ts) and in public/sitemap.xml.
