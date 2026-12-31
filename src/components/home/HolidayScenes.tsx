@@ -23,6 +23,13 @@ export const HolidayScenes = memo(function HolidayScenes() {
       <button type="button" className="nest" id="nest" aria-label="A heart made of pebbles. Press to hear about it" />
       <button type="button" className="peng" id="pengA" aria-label="Penguin with a pink bow. Press to hear her"><b className="bub pengb" id="pengASay" role="status" /></button>
       <button type="button" className="peng" id="pengB" aria-label="Penguin with a red scarf. Press to hear him"><b className="bub pengb" id="pengBSay" role="status" /></button>
+      <div className="ewrap" aria-hidden="true"><canvas className="ecan" id="ecan" /></div>
+      <button type="button" className="bunny" id="bunny" aria-label="Easter bunny. Press to hear him"><b className="bub bunnyb" id="bunnySay" role="status" /></button>
+      <button type="button" className="basket" id="basket" aria-label="Easter basket. Press to hear how many eggs are left" />
+      <button type="button" className="hidegg" id="eggA" aria-label="An egg behind the grass" />
+      <button type="button" className="hidegg" id="eggB" aria-label="An egg between the tulips" />
+      <button type="button" className="hidegg" id="eggC" aria-label="An egg in a rabbit hole" />
+      <button type="button" className="hidegg" id="eggD" aria-label="An egg behind a mushroom" />
       <i className="cross cl" /><i className="cross cr" />
       <button type="button" className="nycount" id="nycount" aria-pressed="false"><span className="nyck">New Year in</span><span id="nyc" className="nyseg" /></button>
       <div className="nyhappy" id="nyhappy"><p className="nyhrow"><span className="nyh">Happy New Year</span> <b className="nyy" id="nyy" /></p><p className="nyword" id="nyword" /></div>

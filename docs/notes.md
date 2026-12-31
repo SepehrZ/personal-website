@@ -12,7 +12,8 @@ Christmas layer (Santa hat, tree, flying sleigh, click messages):
 - Shows by itself from Dec 15 to Dec 31 (the visitor's own date).
 - Test any holiday look on a computer with Ctrl + Alt + a number key (list in public/flag.js).
 - To change the dates, edit the "season" line in public/flag.js.
-- Test keys, so that each holiday keeps the same key: numbers belong to the first holidays (1-9, 0, - and =), and 0 is always back to normal. Each new holiday gets a letter: V Valentine's Day, E Easter, A April Fools' Day, S Sizdah Bedar, G Earth Day (green), M Mother's Day, F Father's Day, C Canada Day, L Mid-Autumn Festival (luna), T Thanksgiving, H Halloween, Y Yalda Night. Only V exists so far.
+- Test keys, so that each holiday keeps the same key: numbers belong to the first holidays (1-9, 0, - and =), and 0 is always back to normal. Each new holiday gets a letter: V Valentine's Day, E Easter, A April Fools' Day, S Sizdah Bedar, G Earth Day (green), M or O Mother's Day (the NVIDIA overlay takes Ctrl + Alt + M), F Father's Day, C Canada Day, T Thanksgiving, H Halloween, Y Yalda Night. T, H and Y do not exist yet.
+- src/lib/holidays/kit.js and src/styles/kit.css are the shared base of the newer scenes (size, speech bubbles, loop). April Fools' Day, Sizdah Bedar, Earth Day, Mother's Day, Father's Day and Canada Day use it. Such a look has two classes, for example "canada kit".
 - The drawings are plain JavaScript modules in src/lib/holidays. src/lib/holidays/index.ts loads only the ones that the date needs.
 
 Full Monitor Check (the monitor tester) is the page at /monitor/:
