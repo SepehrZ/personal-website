@@ -61,8 +61,10 @@ export function Header() {
 function Brand() {
   const { hat, host, marker } = useHat<HTMLSpanElement>();
   return (
-    <SectionLink className="brand" to="top">
+    /* a plain link, not next/link: pressing the logo loads the site again */
+    // eslint-disable-next-line @next/next/no-html-link-for-pages
+    <a className="brand" href="/">
       <i ref={marker} className="bl" aria-hidden="true" /><i ref={hat} className="hat" aria-hidden="true" /><span ref={host}>SEPEHR.$H</span>
-    </SectionLink>
+    </a>
   );
 }
