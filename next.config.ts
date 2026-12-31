@@ -46,7 +46,7 @@ const cookiePairs = baitCookies.flatMap((a, i) => baitCookies.slice(i + 1).map(b
 /* The only pages that search engines may list. Everything else keeps the noindex header above, also the bait. */
 const searchPages = ['/', '/monitor/', '/hotel-front-desk/', '/date-converter/'];
 /* Google shows the icon next to the search result, so the icon files must not have noindex either */
-const icons = ['/img/icon.svg', '/img/icon-180.png'];
+const icons = ['/favicon.ico', '/img/icon.svg', '/img/icon-180.png'];
 /* pages with personal details on them */
 const personal = ['/', '/christmas/', '/newyear/', '/hotel-front-desk/', '/img/preview.png'];
 
